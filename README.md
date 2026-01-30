@@ -87,9 +87,27 @@
 
 
 
+# 新增功能：文件夹上传与展示
+
+本项目新增了文件夹上传和展示功能。
+
+## 使用方法
+
+1.  **上传文件夹**：访问 `/folder_upload.html`，点击选择文件夹（或拖拽文件夹），即可将文件夹内的所有图片上传。
+2.  **查看文件夹**：上传成功后，会自动生成链接。或者直接访问 `/gallery.html?dir=FolderName` 来浏览指定文件夹的内容。
+
+## 注意事项
+
+*   查看文件夹功能依赖于“公开浏览”功能。请确保在后台管理界面的 `SysConfig -> Others -> Public Browse` 中开启了 `Enable` 选项。
+*   如果开启了白名单目录 (`Allowed Directories`)，请确保上传的文件夹名称在允许列表中，否则将无法访问。
+
 # 1. Introduction
 
 免费文件托管解决方案，具有**上传**、**管理**、**读取**、**删除**等全链路功能，覆盖文件全生命周期，支持**鉴权**、**目录**、**图片审查**、**随机图**等各项特性（详见[功能文档](https://cfbed.sanyue.de/guide/features.html)）。
+
+> 🆕 **新功能**: 支持文件夹上传和展示！
+> - 访问 `/folder_upload.html` 即可批量上传文件夹。
+> - 访问 `/gallery.html` 即可浏览公开文件夹内容（需在后台开启 "Public Browse"）。
 
 ![CloudFlare](static/readme/海报.png)
 
