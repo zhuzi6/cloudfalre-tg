@@ -86,6 +86,7 @@ async function getPublicFileList(context, url, dir, recursive) {
     const files = result.files.map(file => ({
         id: file.id,
         metadata: {
+            FileName: file.metadata?.FileName,
             FileType: file.metadata?.FileType,
             TimeStamp: file.metadata?.TimeStamp,
             FileSize: file.metadata?.FileSize,

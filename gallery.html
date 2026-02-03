@@ -32,11 +32,16 @@
 </head>
 <body>
     <div class="container">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb" id="breadcrumb">
-                <li class="breadcrumb-item"><a href="?dir=">首页</a></li>
-            </ol>
-        </nav>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <nav aria-label="breadcrumb" class="mb-0">
+                <ol class="breadcrumb" id="breadcrumb">
+                    <li class="breadcrumb-item"><a href="?dir=">首页</a></li>
+                </ol>
+            </nav>
+            <button class="btn btn-outline-primary btn-sm" onclick="copyCurrentLink()">
+                <i class="fas fa-link"></i> 复制文件夹链接
+            </button>
+        </div>
 
         <div id="loading" class="loading">
             <i class="fas fa-spinner fa-spin"></i> 正在加载...
@@ -162,8 +167,8 @@
                 const fileUrl = `/file/${file.name}`;
                 const isImage = /\.(jpg|jpeg|png|gif|webp|bmp|svg|avif)$/i.test(file.name);
                 
-                // 获取文件名 (去除路径)
-                const fileName = file.name.split('/').pop();
+                // 获取文件名 (优先使用原始文件名)
+                const fileName = file.metadata?.FileName || file.name.split('/').pop();
 
                 if (isImage) {
                     col.innerHTML = `
@@ -191,6 +196,24 @@
         window.showImage = function(url) {
             lightboxImg.src = url;
             lightboxModal.show();
+        }
+
+        window.copyCurrentLink = function() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                const btn = document.querySelector('button[onclick="copyCurrentLink()"]');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                btn.classList.remove('btn-outline-primary');
+                btn.classList.add('btn-success');
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('btn-success');
+                    btn.classList.add('btn-outline-primary');
+                }, 2000);
+            }).catch(err => {
+                alert('复制失败: ' + err);
+            });
         }
 
         renderBreadcrumb(currentDir);
